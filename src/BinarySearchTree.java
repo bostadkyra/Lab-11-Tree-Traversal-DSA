@@ -1,5 +1,6 @@
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Vector;
 
 public class BinarySearchTree {
     private Node root;
@@ -31,6 +32,27 @@ public class BinarySearchTree {
                 }
                 cur = cur.right;
             }
+        }
+    }
+
+    public Vector<Integer> findInRange(int low, int high){
+        Vector<Integer> result = new Vector<>();
+        collectInRange(root, low, high, result); //calls helper function
+        return result;
+    }
+
+    private void collectInRange(Node node, int low, int high, Vector<Integer> result){
+        if (node == null){
+            return;
+        }
+        if (node.key > low){
+            collectInRange(node.left, low, high, result);
+        }
+        if (node.key > low && node.key < high){
+            result.add(node.key);
+        }
+        if (node.key < high){
+            collectInRange(node.right, low, high, result);
         }
     }
 
